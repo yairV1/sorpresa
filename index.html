@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Para Ti ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            scrollbar-width: none;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            scrollbar-color: red;
+        }
+
+        h1,
+        h2,
+        p {
+            margin: 10px 0;
+        }
+
+        /* Portada */
+        #portada {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        #btnSorpresa {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: crimson;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #btnSorpresa:hover {
+            background: #ff3b6a;
+            transform: scale(1.1);
+        }
+
+        /* Corazones flotando */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            animation: float 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-10vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Galería de fotos */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .galeria img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 0 15px pink;
+        }
+
+        .foto {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 0 15px pink;
+            cursor: pointer;
+        }
+
+        .foto img {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .foto .texto {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: pink;
+            padding: 8px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .foto:hover .texto {
+            opacity: 1;
+        }
+
+
+        /* Mensaje final */
+        #final {
+            background: #111;
+            color: pink;
+            font-size: 1.3rem;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px crimson;
+            max-width: 700px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            #btnSorpresa {
+                width: 100%;
+                font-size: 1rem;
+            }
+        }
+
+        .typewriter {
+            display: inline-block;
+            border-right: 2px solid pink;
+            white-space: pre-wrap;
+            overflow: hidden;
+            animation: blink 0.8s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Portada -->
+    <section id="portada">
+        <h1>💝 Hola, tengo algo especial para ti 💝</h1>
+        <button id="btnSorpresa">Abrir Sorpresa</button>
+    </section>
+
+    <!-- Sorpresa -->
+    <section id="sorpresa" style="display:none;">
+        <h2 id="mensaje">💖 Eres lo mejor que me ha pasado 💖</h2>
+    </section>
+
+    <!-- Galería -->
+    <section id="fotos" style="display:none;">
+        <h2>📸 Nuestros Recuerdos 📸</h2>
+        <div class="galeria">
+            <div class="foto">
+                <img src="img/Imagen de WhatsApp 2025-08-31 a las 12.28.00_6c0650ea.jpg" alt="Recuerdo 1">
+                <div class="texto">💌 Nuestro primer recuerdo 💌</div>
+            </div>
+
+            <div class="foto">
+                <img src="img/Imagen de WhatsApp 2025-08-31 a las 12.04.44_8a33c6bd.jpg" alt="Recuerdo 2">
+                <div class="texto">🌹 Ese día fue inolvidable 🌹</div>
+            </div>
+
+            <div class="foto">
+                <img src="img/Imagen de WhatsApp 2025-08-31 a las 12.25.37_d193a8dc.jpg" alt="Recuerdo 3">
+                <div class="texto">✨ Siempre juntos ✨</div>
+            </div>
+
+            <div class="foto">
+                <img src="img/Imagen de WhatsApp 2025-08-31 a las 12.25.21_22738567.jpg" alt="Recuerdo 4">
+                <div class="texto">💕 Mi felicidad eres tú 💕</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Mensaje final -->
+    <section id="carta" style="display:none;">
+        <div id="final">
+            🌹 Desde que llegaste a mi vida, todo es más bonito.
+            Gracias por ser mi razón de sonreír cada día.
+            💕 Te amo con todo mi corazón 💕
+            <br><br>
+            — Tu persona especial 💌
+        </div>
+    </section>
+
+    <script>
+        const mensajes = [
+            "💖 Eres lo mejor que me ha pasado 💖",
+            "💕 Cada día a tu lado es un regalo 💕",
+            "🌹 Mi lugar favorito es contigo 🌹",
+            "✨ Eres mi razón para sonreír ✨",
+            "❤️ Te amo más de lo que las palabras pueden decir ❤️"
+        ];
+        let index = 0;
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        document.getElementById("btnSorpresa").addEventListener("click", () => {
+            document.getElementById("portada").style.display = "none";
+            document.getElementById("sorpresa").style.display = "flex";
+            document.getElementById("fotos").style.display = "flex";
+            document.getElementById("carta").style.display = "flex";
+
+            setInterval(createHeart, 300);
+            const mensajeEl = document.getElementById("mensaje");
+            setInterval(() => {
+                index = (index + 1) % mensajes.length;
+                mensajeEl.textContent = mensajes[index];
+            }, 4000);
+        });
+        document.querySelectorAll(".foto").forEach(foto => {
+            foto.addEventListener("click", () => {
+                const texto = foto.querySelector(".texto");
+                texto.style.opacity = texto.style.opacity === "1" ? "0" : "1";
+            });
+        });
+
+        function typeWriter(text, element, speed = 60) {
+            element.textContent = "";
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        }
+
+        document.getElementById("btnSorpresa").addEventListener("click", () => {
+            // ... tu código actual ...
+            const finalEl = document.getElementById("final");
+            const textoCarta = "🌹 Desde que llegaste a mi vida, todo es más bonito.\nGracias por ser mi razón de sonreír cada día.\n💕 Te amo con todo mi corazón 💕\n\n— Tu persona especial 💌";
+            typeWriter(textoCarta, finalEl, 50);
+        });
+
+    </script>
+
+</body>
+
+</html>
